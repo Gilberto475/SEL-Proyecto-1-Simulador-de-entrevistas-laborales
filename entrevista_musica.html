@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrevista - Música | SEL</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔬</text></svg>">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <i class="fas fa-flask navbar-logo"></i>
+      <h1>SEL</h1>
+    </div>
+    <ul class="navbar-menu">
+      <li><a href="menu.html"><i class="fas fa-home"></i> Inicio</a></li>
+      <li><a href="menu.html#perfil"><i class="fas fa-user"></i> Perfil</a></li>
+    </ul>
+    <div class="navbar-toggle">
+      <i class="fas fa-bars"></i>
+    </div>
+  </nav>
+
+  <div class="simulador-container">
+    <div class="simulador-header">
+      <i class="fas fa-music simulador-icon"></i>
+      <h2>Entrevista - Área: Música</h2>
+      <div class="progress-indicator">
+        <span class="progress-text">Pregunta <span id="preguntaActual">1</span> de <span id="totalPreguntas">3</span></span>
+        <div class="progress">
+          <div class="progress-bar" id="barraProgreso"></div>
+        </div>
+      </div>
+    </div>
+    
+    <div id="pregunta" class="pregunta-texto"></div>
+    <ul id="opciones" class="opciones-lista"></ul>
+    
+    <div class="simulador-actions">
+      <button onclick="siguientePregunta()" class="btn-siguiente">
+        <i class="fas fa-arrow-right"></i>
+        Siguiente
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const preguntas = [
+      {
+        texto: "¿Qué es una nota musical?",
+        opciones: ["Un instrumento", "Un sonido con altura definida", "Un ritmo"],
+        correcta: 1
+      },
+      {
+        texto: "¿Qué es un acorde?",
+        opciones: ["Una sola nota", "Tres o más notas tocadas simultáneamente", "Un ritmo"],
+        correcta: 1
+      },
+      {
+        texto: "¿Qué es el tempo?",
+        opciones: ["La altura del sonido", "La velocidad de la música", "El volumen"],
+        correcta: 1
+      }
+    ];
+
+    let indice = 0;
+    let correctas = 0;
+    let respuestas = [];
+
+    function actualizarProgreso() {
+      const porcentaje = ((indice + 1) / preguntas.length) * 100;
+      document.getElementById("preguntaActual").textContent = indice + 1;
+      document.getElementById("totalPreguntas").textContent = preguntas.length;
+      document.getElementById("barraProgreso").style.width = porcentaje + "%";
+    }
+
+    function mostrarPregunta() {
+      const p = preguntas[indice];
+      document.getElementById("pregunta").innerText = p.texto;
+      const opciones = document.getElementById("opciones");
+      opciones.innerHTML = "";
+      
+      p.opciones.forEach((opcion, i) => {
+        const li = document.createElement("li");
+        li.className = "opcion-item";
+        li.innerHTML = `
+          <span class="opcion-texto">${opcion}</span>
+          <i class="fas fa-chevron-right opcion-icon"></i>
+        `;
+        li.onclick = () => seleccionarOpcion(i, p.correcta);
+        opciones.appendChild(li);
+      });
+      
+      actualizarProgreso();
+    }
+
+    function seleccionarOpcion(seleccionada, correcta) {
+      const opciones = document.querySelectorAll('.opcion-item');
+      opciones.forEach((opcion, index) => {
+        opcion.style.pointerEvents = 'none';
+        if (index === correcta) {
+          opcion.style.background = 'var(--success-color)';
+          opcion.style.color = 'white';
+        } else if (index === seleccionada && index !== correcta) {
+          opcion.style.background = 'var(--error-color)';
+          opcion.style.color = 'white';
+        }
+      });
+
+      if (seleccionada === correcta) {
+        correctas++;
+      }
+      
+      respuestas.push({
+        pregunta: preguntas[indice].texto,
+        seleccionada: seleccionada,
+        correcta: correcta,
+        acertada: seleccionada === correcta
+      });
+
+      setTimeout(() => {
+        siguientePregunta();
+      }, 1500);
+    }
+
+    function siguientePregunta() {
+      indice++;
+      if (indice < preguntas.length) {
+        mostrarPregunta();
+      } else {
+        mostrarResultados();
+      }
+    }
+
+    function mostrarResultados() {
+      const simuladorContainer = document.querySelector('.simulador-container');
+      simuladorContainer.innerHTML = `
+        <div class="resultados-container">
+          <i class="fas fa-chart-bar resultados-icon"></i>
+          <h2>Resultados de la Entrevista</h2>
+          <div class="resultados-stats">
+            <div class="stat-resultado">
+              <i class="fas fa-check-circle stat-icon correct"></i>
+              <span class="stat-label">Aciertos</span>
+              <span class="stat-value">${correctas}</span>
+            </div>
+            <div class="stat-resultado">
+              <i class="fas fa-times-circle stat-icon incorrect"></i>
+              <span class="stat-label">Errores</span>
+              <span class="stat-value">${preguntas.length - correctas}</span>
+            </div>
+            <div class="stat-resultado">
+              <i class="fas fa-percentage stat-icon"></i>
+              <span class="stat-label">Porcentaje</span>
+              <span class="stat-value">${Math.round((correctas / preguntas.length) * 100)}%</span>
+            </div>
+          </div>
+          <div class="resultados-actions">
+            <button onclick="window.location.href='menu.html'" class="btn-volver">
+              <i class="fas fa-home"></i>
+              Volver al Menú
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    
+    document.querySelector('.navbar-toggle').addEventListener('click', function() {
+      document.querySelector('.navbar-menu').classList.toggle('active');
+    });
+
+    mostrarPregunta();
+  </script>
+</body>
+</html>

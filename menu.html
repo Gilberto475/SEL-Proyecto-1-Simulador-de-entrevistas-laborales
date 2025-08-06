@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menú Principal - SEL</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔬</text></svg>">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <i class="fas fa-flask navbar-logo"></i>
+      <h1>SEL</h1>
+    </div>
+    <ul class="navbar-menu">
+      <li><a href="#perfil"><i class="fas fa-user"></i> Perfil</a></li>
+      <li><a href="entrevista_sistemas.html">Sistemas</a></li>
+      <li><a href="entrevista_mecatronica.html">Mecatrónica</a></li>
+      <li><a href="entrevista_musica.html">Música</a></li>
+    </ul>
+    <div class="navbar-toggle">
+      <i class="fas fa-bars"></i>
+    </div>
+  </nav>
+
+  <main class="dashboard">
+    <section id="perfil" class="perfil-card">
+      <div class="perfil-header">
+        <i class="fas fa-user-circle perfil-icon"></i>
+        <h2>Perfil del Usuario</h2>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <i class="fas fa-question-circle stat-icon"></i>
+          <div class="stat-content">
+            <span class="stat-label">Preguntas respondidas</span>
+            <span class="stat-value" id="total">0</span>
+          </div>
+        </div>
+        <div class="stat-item">
+          <i class="fas fa-check-circle stat-icon correct"></i>
+          <div class="stat-content">
+            <span class="stat-label">Aciertos</span>
+            <span class="stat-value" id="correctas">0</span>
+          </div>
+        </div>
+        <div class="stat-item">
+          <i class="fas fa-times-circle stat-icon incorrect"></i>
+          <div class="stat-content">
+            <span class="stat-label">Errores</span>
+            <span class="stat-value" id="errores">0</span>
+          </div>
+        </div>
+      </div>
+      <div class="progress-container">
+        <div class="progress">
+          <div class="progress-bar" id="barraProgreso"></div>
+        </div>
+        <span class="progress-text" id="porcentaje">0%</span>
+      </div>
+
+      
+      <div class="perfil-config">
+        <h3>
+          <i class="fas fa-cog"></i>
+          Configuración de la Cuenta
+        </h3>
+        <form class="config-form" id="configForm">
+          <div class="config-group">
+            <label for="nombreUsuario">
+              <i class="fas fa-user"></i>
+              Nombre de Usuario
+            </label>
+            <input type="text" id="nombreUsuario" value="usuario123" required>
+          </div>
+          <div class="config-group">
+            <label for="emailUsuario">
+              <i class="fas fa-envelope"></i>
+              Correo Electrónico
+            </label>
+            <input type="email" id="emailUsuario" value="usuario@ejemplo.com" required>
+          </div>
+          <div class="config-group">
+            <label for="nuevaContraseña">
+              <i class="fas fa-lock"></i>
+              Nueva Contraseña
+            </label>
+            <input type="password" id="nuevaContraseña" placeholder="Dejar en blanco para no cambiar">
+          </div>
+          <div class="config-group">
+            <label for="confirmarContraseña">
+              <i class="fas fa-lock"></i>
+              Confirmar Contraseña
+            </label>
+            <input type="password" id="confirmarContraseña" placeholder="Confirmar nueva contraseña">
+          </div>
+          <div class="config-actions">
+            <button type="submit" class="btn-config btn-primary">
+              <i class="fas fa-save"></i>
+              Guardar Cambios
+            </button>
+            <button type="button" class="btn-config btn-secondary" onclick="resetearFormulario()">
+              <i class="fas fa-undo"></i>
+              Restablecer
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let total = 10;
+    let correctas = 7;
+    let errores = total - correctas;
+    let porcentaje = (correctas / total) * 100;
+
+    document.getElementById("total").innerText = total;
+    document.getElementById("correctas").innerText = correctas;
+    document.getElementById("errores").innerText = errores;
+    document.getElementById("barraProgreso").style.width = porcentaje + "%";
+    document.getElementById("porcentaje").innerText = Math.round(porcentaje) + "%";
+
+    
+    document.querySelector('.navbar-toggle').addEventListener('click', function() {
+      document.querySelector('.navbar-menu').classList.toggle('active');
+    });
+
+    
+    document.getElementById("configForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      
+      const nuevaContraseña = document.getElementById("nuevaContraseña").value;
+      const confirmarContraseña = document.getElementById("confirmarContraseña").value;
+      
+    
+      if (nuevaContraseña || confirmarContraseña) {
+        if (nuevaContraseña !== confirmarContraseña) {
+          alert("Las contraseñas no coinciden");
+          return;
+        }
+        if (nuevaContraseña.length < 6) {
+          alert("La contraseña debe tener al menos 6 caracteres");
+          return;
+        }
+      }
+      
+      
+      alert("Cambios guardados exitosamente");
+      
+      
+      document.getElementById("nuevaContraseña").value = "";
+      document.getElementById("confirmarContraseña").value = "";
+    });
+
+    function resetearFormulario() {
+      document.getElementById("nombreUsuario").value = "usuario123";
+      document.getElementById("emailUsuario").value = "usuario@ejemplo.com";
+      document.getElementById("nuevaContraseña").value = "";
+      document.getElementById("confirmarContraseña").value = "";
+      alert("Formulario restablecido");
+    }
+  </script>
+</body>
+</html>

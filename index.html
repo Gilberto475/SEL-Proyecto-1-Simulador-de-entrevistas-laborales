@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SEL - Iniciar Sesión</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔬</text></svg>">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="login-body">
+  <div class="login-container">
+    <div class="logo-container">
+      <i class="fas fa-flask logo-icon"></i>
+      <h1 class="logo-text">SEL</h1>
+      <p class="logo-subtitle">Simulador de Entrevistas Laborales</p>
+    </div>
+    <form id="loginForm">
+      <div class="input-group">
+        <i class="fas fa-user input-icon"></i>
+        <input type="text" placeholder="Usuario" required>
+      </div>
+      <div class="input-group">
+        <i class="fas fa-lock input-icon"></i>
+        <input type="password" placeholder="Contraseña" required>
+      </div>
+      <button type="submit">
+        <i class="fas fa-sign-in-alt"></i>
+        Iniciar Sesión
+      </button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      window.location.href = "menu.html";
+    });
+  </script>
+</body>
+</html>
